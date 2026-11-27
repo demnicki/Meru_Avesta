@@ -57,10 +57,10 @@ CREATE TABLE ma_t_rooms (
     room_type CHAR(1 CHAR) DEFAULT 'c' NOT NULL,
     lang_code CHAR(2 CHAR) NOT NULL,
     room_name VARCHAR2(250 CHAR),
-    desc_room CLOB,
+    room_desc CLOB,
     CONSTRAINT ma_pk_room_id PRIMARY KEY (room_id),
     CONSTRAINT ma_chk_room_type CHECK (room_type IN ('r', 'o', 'c')),
-    CONSTRAINT ma_fk_lang_rooms FOREIGN KEY (lang_code) REFERENCES ma_t_sys_languages(lang_code)
+    CONSTRAINT ma_fk_room_lang FOREIGN KEY (lang_code) REFERENCES ma_t_sys_languages(lang_code)
 );
 
 CREATE TABLE ma_t_users (
@@ -73,14 +73,14 @@ CREATE TABLE ma_t_users (
     name_user        VARCHAR2(250 CHAR),
     desc_user        CLOB,
     user_status      CHAR(1) DEFAULT 'c' NOT NULL,
-    room_region_code NUMBER(2) NOT NULL,
+    room_region_code NUMBER(6) NOT NULL,
     avatar           BLOB,
     CONSTRAINT ma_pk_user_id PRIMARY KEY (user_id),
     CONSTRAINT ma_uq_key UNIQUE (key),
     CONSTRAINT ma_fk_lang_code_user FOREIGN KEY (lang_code) REFERENCES ma_t_sys_languages(lang_code),
     CONSTRAINT ma_chk_it_is_paid CHECK (it_is_paid IN ('y', 'n')),
     CONSTRAINT ma_fk_user_status FOREIGN KEY (user_status) REFERENCES ma_t_dict_user_status(status_code),
-    CONSTRAINT ma_fk_region_code FOREIGN KEY (region_code) REFERENCES ma_t_dict_regions(region_code)
+    CONSTRAINT ma_fk_region_room FOREIGN KEY (room_region_code) REFERENCES ma_t_rooms(room_id)
 );
 
 CREATE TABLE ma_t_imprisonment (
