@@ -58,24 +58,25 @@ COMMIT;
 END;
 
 /*
-Determining what region the user lives in.
+Determining the region where a user resides and assigning them to a province-based room.
 */
 BEGIN
-INSERT INTO ma_t_dict_regions (lang_code, region_name) VALUES ('PL', 'Województwo Dolnośląskie');
-INSERT INTO ma_t_dict_regions (lang_code, region_name) VALUES ('PL', 'Województwo Kujawsko-Pomorskie');
-INSERT INTO ma_t_dict_regions (lang_code, region_name) VALUES ('PL', 'Województwo Lubelskie');
-INSERT INTO ma_t_dict_regions (lang_code, region_name) VALUES ('PL', 'Województwo Lubuskie');
-INSERT INTO ma_t_dict_regions (lang_code, region_name) VALUES ('PL', 'Województwo Łódzkie');
-INSERT INTO ma_t_dict_regions (lang_code, region_name) VALUES ('PL', 'Województwo Małopolskie');
-INSERT INTO ma_t_dict_regions (lang_code, region_name) VALUES ('PL', 'Województwo Mazowieckie');
-INSERT INTO ma_t_dict_regions (lang_code, region_name) VALUES ('PL', 'Województwo Opolskie');
-INSERT INTO ma_t_dict_regions (lang_code, region_name) VALUES ('PL', 'Województwo Podkarpackie');
-INSERT INTO ma_t_dict_regions (lang_code, region_name) VALUES ('PL', 'Województwo Podlaskie');
-INSERT INTO ma_t_dict_regions (lang_code, region_name) VALUES ('PL', 'Województwo Pomorskie');
-INSERT INTO ma_t_dict_regions (lang_code, region_name) VALUES ('PL', 'Województwo Śląskie');
-INSERT INTO ma_t_dict_regions (lang_code, region_name) VALUES ('PL', 'Województwo Świętokrzyskie');
-INSERT INTO ma_t_dict_regions (lang_code, region_name) VALUES ('PL', 'Województwo Warmińsko-Mazurskie');
-INSERT INTO ma_t_dict_regions (lang_code, region_name) VALUES ('PL', 'Województwo Wielkopolskie');
-INSERT INTO ma_t_dict_regions (lang_code, region_name) VALUES ('PL', 'Województwo Zachodniopomorskie');
-COMMIT;
+    INSERT INTO ma_t_rooms (room_type, lang_code, room_name) VALUES ('r', 'PL', 'Województwo Dolnośląskie');
+    INSERT INTO ma_t_rooms (room_type, lang_code, room_name) VALUES ('r', 'PL', 'Województwo Kujawsko-Pomorskie');
+    INSERT INTO ma_t_rooms (room_type, lang_code, room_name) VALUES ('r', 'PL', 'Województwo Lubelskie');
+    INSERT INTO ma_t_rooms (room_type, lang_code, room_name) VALUES ('r', 'PL', 'Województwo Lubuskie');
+    INSERT INTO ma_t_rooms (room_type, lang_code, room_name) VALUES ('r', 'PL', 'Województwo Łódzkie');
+    INSERT INTO ma_t_rooms (room_type, lang_code, room_name) VALUES ('r', 'PL', 'Województwo Małopolskie');
+    INSERT INTO ma_t_rooms (room_type, lang_code, room_name) VALUES ('r', 'PL', 'Województwo Mazowieckie');
+    INSERT INTO ma_t_rooms (room_type, lang_code, room_name) VALUES ('r', 'PL', 'Województwo Opolskie');
+    INSERT INTO ma_t_rooms (room_type, lang_code, room_name) VALUES ('r', 'PL', 'Województwo Podkarpackie');
+    INSERT INTO ma_t_rooms (room_type, lang_code, room_name) VALUES ('r', 'PL', 'Województwo Podlaskie');
+    INSERT INTO ma_t_rooms (room_type, lang_code, room_name) VALUES ('r', 'PL', 'Województwo Pomorskie');
+    INSERT INTO ma_t_rooms (room_type, lang_code, room_name) VALUES ('r', 'PL', 'Województwo Śląskie');
+    INSERT INTO ma_t_rooms (room_type, lang_code, room_name) VALUES ('r', 'PL', 'Województwo Świętokrzyskie');
+    INSERT INTO ma_t_rooms (room_type, lang_code, room_name) VALUES ('r', 'PL', 'Województwo Warmińsko-Mazurskie');
+    INSERT INTO ma_t_rooms (room_type, lang_code, room_name) VALUES ('r', 'PL', 'Województwo Wielkopolskie');
+    INSERT INTO ma_t_rooms (room_type, lang_code, room_name) VALUES ('r', 'PL', 'Województwo Zachodniopomorskie');
+    COMMIT;
 END;
+/
