@@ -1,5 +1,5 @@
 body {
-    background-image: url(https://oracleapex.com/ords/r/premium/103586/files/static/v2461299165946/pics/backround.jpg);
+    background-image: url(https://oracleapex.com/ords/r/premium/103586/files/static/v2461356163309/pics/backround.jpg);
     background-repeat: no-repeat;
     background-attachment: fixed;
     background-size: cover;
@@ -15,11 +15,17 @@ body {
     margin-bottom: 5%;
 }
 
-.narrow_frame {
-
-}
+.narrow_frame {}
 
 .inst_text p {
     font-size: 20px;
     text-indent: 50px;
+}
+
+#room_navi,
+#room_desc,
+#buttons_user_profile {
+    background: none;
+    border-radius: 0;
+    box-shadow: none;
 }

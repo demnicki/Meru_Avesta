@@ -20,3 +20,10 @@
     font-size: 24px;
     font-weight: bold;
 }
+
+.select_avatar {
+    border: 3px solid #056ac8;
+    background-color: #f0f7ff;
+    box-shadow: 0 4px 12px rgba(5, 106, 200, 0.25);
+    border-radius: 8px;
+}
