@@ -1,8 +1,10 @@
 DECLARE
-  v_user_id   ma_t_users.user_id%TYPE;
-  v_date_from DATE;
-  v_date_to   DATE;
-  v_blob      BLOB;
+  v_n          NUMBER;
+  v_user_id    ma_t_users.user_id%TYPE;
+  v_nick_promo ma_t_users.name_user%TYPE;
+  v_date_from  DATE;
+  v_date_to    DATE;
+  v_blob       BLOB;
 BEGIN
   v_date_from := to_date(trim(:P21_DATE_FROM), :APP_NLS_DATE_FORMAT);
   v_date_to   := to_date(trim(:P21_DATE_TO), :APP_NLS_DATE_FORMAT);
@@ -73,6 +75,18 @@ BEGIN
         :APP_SESSION,
         v_user_id, 
         'y');
+    
+    IF :ID_PROMO IS NOT NULL THEN
+      SELECT count(user_id) INTO v_n FROM ma_t_users WHERE user_id = :ID_PROMO;
+      IF v_n = 1 THEN
+        INSERT INTO ma_t_promo_recruits (
+          user_id_for,
+          user_id_who)
+        VALUES (
+          v_user_id,
+          :ID_PROMO);
+      END IF;
+    END IF;
 
   :ID_USER := v_user_id;
   :NICK_USER := :P21_NICK;
