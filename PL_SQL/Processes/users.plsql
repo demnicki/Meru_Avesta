@@ -1,8 +1,27 @@
 DECLARE
-  v_user_id ma_t_users.user_id%TYPE;  
-  v_if_work BOOLEAN := false;
+  v_user_id   ma_t_users.user_id%TYPE;
+  v_date_from DATE;
+  v_date_to   DATE;
+  v_blob      BLOB;
 BEGIN
-  SAVEPOINT a;
+  v_date_from := to_date(trim(:P21_DATE_FROM), :APP_NLS_DATE_FORMAT);
+  v_date_to   := to_date(trim(:P21_DATE_TO), :APP_NLS_DATE_FORMAT);
+
+  IF :P21_ID_DEF_AVATAR IS NOT NULL THEN
+    SELECT avatar
+      INTO v_blob
+      FROM ma_t_sys_def_avatars
+     WHERE avatar_id = :P21_ID_DEF_AVATAR;
+  ELSIF :P21_AVATAR IS NOT NULL THEN
+    SELECT blob_content
+      INTO v_blob
+      FROM apex_application_temp_files
+     WHERE name = :P21_AVATAR;
+
+     DELETE FROM apex_application_temp_files 
+     WHERE name = :P21_AVATAR;
+  END IF;
+
   INSERT INTO ma_t_users (
     key,
     lang_code,
@@ -13,29 +32,44 @@ BEGIN
   ) VALUES (
     dbms_random.string('X', 10),
     nvl(lower(:APP_LANG), 'pl'),
-    apex_application.g_x01, -- P2_PIN_1
-    apex_application.g_x02, -- P2_NICK
-    apex_application.g_x08, -- P2_DESC
-    EMPTY_BLOB()
-  )
-  RETURNING user_id INTO v_user_id;
-  COMMIT;
-  INSERT INTO ma_t_guests_room (
-    room_id,
-    user_id
-  ) VALUES (
-  :P2_REGION,
-  v_user_id);
-  COMMIT;
-  v_if_work := true;
-  apex_json.open_object;
-  apex_json.write('v_if_work', v_if_work);
-  apex_json.write('user_id', v_user_id);
-  apex_json.close_object;
+    :P21_PIN,
+    :P21_NICK,
+    :P21_DESC,
+    v_blob
+  ) RETURNING user_id INTO v_user_id;
+
+  IF :P21_REGION IS NOT NULL THEN
+    INSERT INTO ma_t_guests_room (
+      room_id,
+      user_id
+    ) VALUES (
+      :P21_REGION,
+      v_user_id
+    );
+  END IF;
+
+  IF :P21_UNIT IS NOT NULL 
+     AND v_date_from IS NOT NULL 
+     AND v_date_to IS NOT NULL 
+  THEN
+    INSERT INTO ma_t_imprisonment (
+      user_id,
+      unit_code,
+      prisoner_from,
+      prisoner_to
+    ) VALUES (
+      v_user_id,
+      :P21_UNIT,
+      v_date_from,
+      v_date_to
+    );
+  END IF;
+  :ID_USER := v_user_id;
+  :NAME_USER := :P21_NICK;
 EXCEPTION
   WHEN OTHERS THEN
-    ROLLBACK TO a;
-      apex_json.open_object;
-      apex_json.write('v_if_work', v_if_work);
-      apex_json.close_object;
+    apex_error.add_error (
+      p_message          => 'Ups. Coś poszło nie tak. Spróbuj ponownie.',
+      p_display_location => apex_error.c_inline_in_notification
+    );
 END;
