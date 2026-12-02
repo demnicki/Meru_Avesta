@@ -31,7 +31,7 @@ BEGIN
     avatar
   ) VALUES (
     dbms_random.string('X', 10),
-    nvl(lower(:APP_LANG), 'pl'),
+    nvl(upper(substr(:APP_LANG, 1, 2)), 'PL'),
     :P21_PIN,
     :P21_NICK,
     :P21_DESC,
@@ -64,8 +64,18 @@ BEGIN
       v_date_to
     );
   END IF;
+
+    INSERT INTO ma_t_user_logs (
+        session_id,
+        user_id,
+        login_type
+    ) VALUES (
+        :APP_SESSION,
+        v_user_id, 
+        'y');
+
   :ID_USER := v_user_id;
-  :NAME_USER := :P21_NICK;
+  :NICK_USER := :P21_NICK;
 EXCEPTION
   WHEN OTHERS THEN
     apex_error.add_error (
