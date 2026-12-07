@@ -35,7 +35,7 @@ BEGIN
     SELECT count(key) INTO v_n FROM ma_t_users WHERE key = v_key;
 
     IF v_n = 1 THEN
-        SELECT user_id, pin, name_user INTO :ID_USER, v_pin, :NICK_USER FROM ma_t_users WHERE key = v_key;
+        SELECT user_id, pin, it_is_paid, name_user INTO :ID_USER, v_pin, :P9999_PAY, :NICK_USER FROM ma_t_users WHERE key = v_key;
 
         SELECT (v_nr_attempts - count(*)) INTO v_nr_attempts FROM ma_t_user_logs
         WHERE session_id = :APP_SESSION

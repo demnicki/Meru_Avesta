@@ -2,7 +2,6 @@ DECLARE
   v_n          NUMBER;
   v_user_id    ma_t_users.user_id%TYPE;
   v_nick_promo ma_t_users.name_user%TYPE;
-  v_key        ma_t_users.key%TYPE;
   v_date_from  DATE;
   v_date_to    DATE;
   v_blob       BLOB;
@@ -39,7 +38,7 @@ BEGIN
     :P21_NICK,
     :P21_DESC,
     v_blob
-  ) RETURNING user_id, key INTO v_user_id, v_key;
+  ) RETURNING user_id, key INTO v_user_id, :P21_KEY;
 
   IF :P21_REGION IS NOT NULL THEN
     INSERT INTO ma_t_guests_room (
@@ -91,7 +90,6 @@ BEGIN
 
   :ID_USER := v_user_id;
   :NICK_USER := :P21_NICK;
-  :P21_KEY := v_key;
 EXCEPTION
   WHEN OTHERS THEN
     apex_error.add_error (
